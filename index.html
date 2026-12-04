@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07060A" />
+  <title>PPUIndex — The World's First Retail Commodity Index · On-Chain</title>
+  <meta name="description" content="PPUIndex tracks what consumers actually pay — not wholesale, not farmgate. 9 commodities, tokenized, live on Polygon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #07060A;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      html, body { overflow-y: auto; }
+    }
+
+    /* ── FULL VIEWPORT STAGE ─────────────────────────────── */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ── INFOGRAPHIC IMAGE ───────────────────────────────── */
+    .infographic {
+      display: block;
+      max-width: 96vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow:
+        0 0 0 1px rgba(212,164,55,0.15),
+        0 40px 120px rgba(0,0,0,0.8),
+        0 0 80px rgba(212,164,55,0.08);
+      animation: imageFadeIn 1.2s cubic-bezier(.22,.61,.36,1) both;
+    }
+    @keyframes imageFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── SUBTLE VIGNETTE ─────────────────────────────────── */
+    .vignette {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(7,6,10,0.75) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ── BOTTOM GRADIENT — button mounting surface ───────── */
+    .bottom-mount {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 160px;
+      background: linear-gradient(to top, rgba(7,6,10,0.95) 40%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 28px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* ── ENTER BUTTON ────────────────────────────────────── */
+    .enter-wrap {
+      pointer-events: all;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: btnRise 1.4s cubic-bezier(.22,.61,.36,1) 0.6s both;
+    }
+    @keyframes btnRise {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .enter-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: rgba(212,164,55,0.5);
+      text-transform: uppercase;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 44px;
+      background: linear-gradient(135deg, #D4A437 0%, #8B6914 50%, #D4A437 100%);
+      background-size: 200% 100%;
+      color: #07060A;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(.22,.61,.36,1), box-shadow 0.2s cubic-bezier(.22,.61,.36,1), background-position 0.4s ease;
+      box-shadow:
+        0 0 0 1px rgba(212,164,55,0.4),
+        0 8px 32px rgba(212,164,55,0.35),
+        0 0 60px rgba(212,164,55,0.15);
+      animation: btnPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes btnPulse {
+      0%,100% { box-shadow: 0 0 0 1px rgba(212,164,55,0.4), 0 8px 32px rgba(212,164,55,0.35), 0 0 60px rgba(212,164,55,0.15); }
+      50%     { box-shadow: 0 0 0 1px rgba(212,164,55,0.6), 0 8px 40px rgba(212,164,55,0.55), 0 0 90px rgba(212,164,55,0.28); }
+    }
+    .enter-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+    .enter-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background-position: 100% 0;
+    }
+    .enter-btn:hover::before { transform: translateX(150%); }
+    .enter-btn:active { transform: translateY(0) scale(0.98); }
+
+    .enter-arrow {
+      font-size: 16px;
+      transition: transform 0.2s cubic-bezier(.22,.61,.36,1);
+    }
+    .enter-btn:hover .enter-arrow { transform: translateX(4px); }
+
+    /* ── PAGE FADE OUT ───────────────────────────────────── */
+    .stage.fading {
+      animation: fadeOut 0.5s cubic-bezier(.22,.61,.36,1) forwards;
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: scale(1.02); }
+    }
+
+    /* ── TOP BADGE ───────────────────────────────────────── */
+    .top-badge {
+      position: fixed;
+      top: 20px; right: 20px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      background: rgba(6,5,4,0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212,164,55,0.25);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(212,164,55,0.8);
+      text-transform: uppercase;
+      animation: btnRise 1.4s cubic-bezier(.22,.61,.36,1) 0.4s both;
+    }
+    .top-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.5; transform: scale(0.85); }
+      50%     { opacity: 1;   transform: scale(1); }
+    }
+
+    /* ── MOBILE ADJUSTMENTS ──────────────────────────────── */
+    @media (max-width: 600px) {
+      .infographic {
+        max-width: 100vw;
+        max-height: none;
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .stage {
+        height: auto;
+        min-height: 100vh;
+        align-items: flex-start;
+        padding-bottom: 120px;
+      }
+      .enter-btn {
+        padding: 14px 32px;
+        font-size: 12px;
+        letter-spacing: 2.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live badge top right -->
+  <div class="top-badge">ZAF Live on Polygon</div>
+
+  <!-- Vignette overlay -->
+  <div class="vignette"></div>
+
+  <!-- Main stage -->
+  <div class="stage" id="stage">
+    <img
+      class="infographic"
+      src="ppu_launch.png"
+      alt="PPUIndex — The World's First Retail Commodity Index. PPU Only Works on Retail Prices."
+      draggable="false"
+    />
+  </div>
+
+  <!-- Floating Enter button -->
+  <div class="bottom-mount">
+    <div class="enter-wrap">
+      <div class="enter-label">Explore the Platform</div>
+      <a class="enter-btn" href="/platform/" id="enterBtn">
+        Enter PPUIndex
+        <span class="enter-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Smooth fade-out before navigation
+    document.getElementById('enterBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      const stage = document.getElementById('stage');
+      stage.classList.add('fading');
+      setTimeout(() => {
+        window.location.href = '/platform/';
+      }, 480);
+    });
+  </script>
+
+</body>
+</html>
