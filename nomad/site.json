@@ -1,0 +1,33 @@
+{
+ "host": "ppuindex.com",
+ "name": "PPUIndex",
+ "code": "PPUINDEX-JTAP-F0R1-DV93-M8DT",
+ "words": {
+  "id": "5ae21071c29d51c39d1aa86e777efec8",
+  "key": "tYDCNrrs7Z/Z7wufWjyeW9395AzDJypPmu+LVCTVhSA="
+ },
+ "notes": [
+  [
+   "What it is",
+   "An index of nine high-end harvested commodities, equally weighted and priced at what shoppers pay."
+  ],
+  [
+   "Figures are illustrative",
+   "The site itself says prices shown are indicative and for education only, and that ZAF’s price history is simulated. It is not financial advice."
+  ],
+  [
+   "ZAF",
+   "Zaffro, the saffron token on Polygon, is described as indexed to retail saffron prices."
+  ],
+  [
+   "Trading",
+   "The site is an index, not an exchange. It links out to exchanges on Polygon, and those links leave this frame."
+  ]
+ ],
+ "remote": [
+  [
+   "https://unpkg.com/world-atlas@2.0.2/countries-110m.json",
+   "application/json"
+  ]
+ ]
+}

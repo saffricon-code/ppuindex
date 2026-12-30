@@ -1,9 +1,12 @@
 name: Nomad hop
-# Moves this site's sealed pieces along every hour, and repairs any that went missing. It may only write to this repository.
+# Once an hour: refreshes this site's spare copy if the site has changed, then moves the sealed pieces along and repairs any that went missing.
+# Cloudflare starts it. The timer below is the reserve in case Cloudflare can't. It may only write to this repository.
 on:
   schedule:
     - cron: "53 * * * *"
   workflow_dispatch:
+    inputs:
+      now: { description: Copy a changed site now instead of waiting a day, type: boolean, default: false }
 permissions:
   contents: write
 concurrency: nomad-hop
@@ -12,14 +15,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: node nomad/hop.mjs
+      - uses: actions/checkout@v6
+      - name: Refresh the spare copy
+        continue-on-error: true
+        env:
+          NOMAD_FORCE: ${{ inputs.now }}
+        run: node nomad/refresh.mjs
+      - name: Move the pieces
+        run: node nomad/hop.mjs
       - name: Save the move
         run: |
           git config user.name "nomad"
           git config user.email "nomad@users.noreply.github.com"
-          git add nomad/pieces nomad/index.json
+          git add -A nomad
           git diff --cached --quiet && exit 0
           git commit -m "Nomad: pieces moved"
-          git pull --rebase --autostash
-          git push
+          for try in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1
