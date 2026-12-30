@@ -1,8 +1,8 @@
 name: Nomad hop
-# Moves this site's sealed pieces along through the day (one pass moves them, the next tidies up). It may only write to this repository.
+# Moves this site's sealed pieces along every hour, and repairs any that went missing. It may only write to this repository.
 on:
   schedule:
-    - cron: "53 3,9 * * *"
+    - cron: "53 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

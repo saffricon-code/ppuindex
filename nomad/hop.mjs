@@ -1,5 +1,5 @@
-// Runs inside each place once a day. It never sees a code and can't read what it carries.
-// 1. Fetches the pieces that belong here today. 2. Rebuilds a piece that has gone missing everywhere.
+// Runs inside each place once an hour. It never sees a code and can't read what it carries.
+// 1. Fetches the pieces that belong here this hour. 2. Rebuilds a piece that has gone missing everywhere.
 // 3. Lets go of a piece only after seeing a good copy at its next place.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, unlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,7 +8,7 @@ import './rs.js';
 const here = dirname(fileURLToPath(import.meta.url)), dir = join(here, 'pieces'), RS = globalThis.RS;
 const read = f => JSON.parse(readFileSync(f, 'utf8'));
 const me = read(join(here, 'me.json')).place, places = read(join(here, 'places.json')), R = places.length;
-const day = Number(process.env.NOMAD_DAY ?? Math.floor(Date.now() / 864e5)), home = p => (p + day) % R;
+const hour = Number(process.env.NOMAD_TICK ?? Math.floor(Date.now() / 36e5)), home = p => (p + hour) % R;
 mkdirSync(dir, { recursive: true });
 const get = async (i, f) => { for (const base of places[i].at) try { const r = await fetch(base + f + '?t=' + Date.now(), { signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.json(); } catch {} return null; };
 const save = j => writeFileSync(join(dir, RS.file(j)), JSON.stringify(j)), log = (...a) => console.log(`[${places[me].name}]`, ...a);
