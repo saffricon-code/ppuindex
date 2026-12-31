@@ -1,6 +1,6 @@
 name: Nomad hop
-# Once an hour: refreshes this site's spare copy if the site has changed, then moves the sealed pieces along and repairs any that went missing.
-# Cloudflare starts it. The timer below is the reserve in case Cloudflare can't. It may only write to this repository.
+# Every 15 minutes: refreshes this site's spare copy if the site has changed, then moves the sealed pieces along and repairs any that went missing.
+# Cloudflare starts it. The timer below is the reserve, once an hour, in case Cloudflare can't. It may only write to this repository.
 on:
   schedule:
     - cron: "53 * * * *"

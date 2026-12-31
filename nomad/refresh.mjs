@@ -1,4 +1,4 @@
-// Runs just before the hourly move. When this website has changed, it locks, cuts and stores a new spare copy.
+// Runs just before each move. When this website has changed, it locks, cuts and stores a new spare copy.
 // A change must be a day old first, so a mistake or a break-in on the real site doesn't reach the spare copy straight away.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';

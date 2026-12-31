@@ -1,5 +1,5 @@
-// Runs inside each place once an hour. It never sees a code and can't read what it carries.
-// 1. Fetches the pieces that belong here this hour, always from the newest copy that is complete enough.
+// Runs inside each place every 15 minutes. It never sees a code and can't read what it carries.
+// 1. Fetches the pieces that belong here this quarter of an hour, always from the newest copy that is complete enough.
 // 2. Rebuilds a piece that has gone missing everywhere. 3. Lets go of a piece only after seeing a good copy
 // further along its way. The place furthest along never lets go, so two places can't both drop the same piece.
 // Places marked "outside" (Cloudflare) don't take turns. They are asked only when the others are short of pieces.
@@ -10,7 +10,7 @@ import './rs.js';
 const here = dirname(fileURLToPath(import.meta.url)), dir = join(here, 'pieces'), RS = globalThis.RS;
 const read = f => JSON.parse(readFileSync(f, 'utf8'));
 const me = read(join(here, 'me.json')).place, places = read(join(here, 'places.json')), ring = places.filter(p => !p.outside).length;
-const hour = Number(process.env.NOMAD_TICK ?? Math.floor(Date.now() / 36e5)), home = p => (p + hour) % ring, NAME = /^[0-9a-f]{32}\.\d{1,2}\.json$/;
+const slot = Number(process.env.NOMAD_TICK ?? Math.floor(Date.now() / 9e5)), home = p => (p + slot) % ring, NAME = /^[0-9a-f]{32}\.\d{1,2}\.json$/;
 mkdirSync(dir, { recursive: true });
 const get = async (i, f) => { for (const base of places[i].at) try { const r = await fetch(base + f + '?t=' + Date.now(), { signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.json(); } catch {} return null; };
 const log = (...a) => console.log(`[${places[me].name}]`, ...a), good = async (j, f) => j && await RS.check(j) && RS.file(j) === f;
